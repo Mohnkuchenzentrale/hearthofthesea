@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heart of the Sea</title>
+<meta name="description" content="Bau dir aus treibenden Teilen einen lebendigen Körper und tauche hinab zum Herz der Tiefe.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: Schrift; src: url(schrift.woff2) format('woff2'); font-weight: 600; font-display: block; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: #010509; color: #cfe6ec; font: 600 17px/1.5 Schrift, 'Open Sans', sans-serif; }
+body { display: grid; place-items: center; }
+#spiel { grid-area: 1 / 1; display: block; outline: none; touch-action: none; user-select: none; visibility: hidden; }
+/* Solange die Startseite steht, darf die große Leinwand die Seite nicht breiter machen als das Bild. */
+body:not(.spielt) #spiel { display: none; }
+.spielt #spiel { visibility: visible; cursor: none; }
+#anfang { grid-area: 1 / 1; z-index: 1; width: min(34rem, 90vw); text-align: center; display: grid; gap: 1.4rem; justify-items: center; }
+.spielt #anfang { display: none; }
+body:not(.spielt)::before { content: ''; position: fixed; inset: 0; background: radial-gradient(60% 55% at 50% 42%, #0b4a52 0, #052a33 45%, #010509 100%); }
+h1 { font-size: clamp(2.4rem, 7vw, 4rem); line-height: 1.1; color: #e8faff; text-shadow: 0 0 2.2rem #5ceddb66; }
+#herz { width: 74px; animation: schlag 1.25s ease-in-out infinite; filter: drop-shadow(0 0 18px #ff9a6877); }
+@keyframes schlag { 0%, 55%, 100% { transform: scale(1); } 12% { transform: scale(1.13); } 28% { transform: scale(1.02); } 36% { transform: scale(1.07); } }
+#rinne { width: 16rem; height: 6px; border-radius: 3px; background: #ffffff18; overflow: hidden; }
+#balken { height: 100%; border-radius: 3px; background: #5ceddb; transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+#knoepfe { display: none; gap: .7rem; width: 18.5rem; }
+.bereit #knoepfe { display: grid; }
+#stand { display: none; color: #cfe6ec; font-size: 18px; }
+#stand b { display: block; font-size: 24px; font-weight: inherit; color: #5ceddb; }
+.weiter #stand { display: block; }
+#nochmal { display: none; }
+.kaputt #nochmal { display: block; }
+#trotzdem { display: none; background: transparent; border-color: #5ceddb77; }
+.handy #trotzdem { display: block; }
+.handy #rinne { display: none; }
+.bereit #rinne, .bereit #meldung, .kaputt #rinne { display: none; }
+#regeln { display: none; gap: .6rem; font-size: 16px; }
+.bereit #regeln { display: grid; }
+#regeln small { font-size: 14px; color: #cfe6ec99; }
+kbd { display: inline-block; min-width: 1.7rem; padding: 0 .45rem; margin-right: .35rem; font: inherit; font-size: 14px; color: #e8faff; background: #0b2c33; border: 1.5px solid #cfe6ec66; border-radius: 6px; }
+kbd:not(:first-child) { margin-left: 1.3rem; }
+button { font: inherit; color: #e8faff; background: #0f5a61; border: 1.5px solid #5ceddb; border-radius: 11px; padding: .65rem 1.5rem; cursor: pointer; }
+#fenster { background: transparent; border-color: #5ceddb77; }
+button:hover, button:focus-visible, #fenster:hover, #fenster:focus-visible { background: #17757d; border-color: #9af5ea; outline: none; }
+</style>
+</head>
+<body>
+<canvas id="spiel" width="1280" height="720" tabindex="0"></canvas>
+<main id="anfang">
+  <svg id="herz" viewBox="0 0 64 58" aria-hidden="true"><path d="M32 56C10 41 2 29 5 17 8 4 25 2 32 15 39 2 56 4 59 17c3 12-5 24-27 39z" fill="#ff9a68"/><path d="M32 56C54 41 62 29 59 17 56 4 39 2 32 15z" fill="#e0764a"/><ellipse cx="18" cy="15" rx="6" ry="4" fill="#fff" opacity=".5" transform="rotate(-30 18 15)"/></svg>
+  <h1>Heart of the Sea</h1>
+  <div id="rinne"><div id="balken"></div></div>
+  <p id="meldung">Das Spiel wird geladen …</p>
+  <p id="stand"><b>Willkommen zurück</b><span id="wo"></span></p>
+  <button id="nochmal">Seite neu laden</button>
+  <button id="trotzdem">Trotzdem laden</button>
+  <div id="knoepfe"><button id="voll">Im Vollbild spielen</button><button id="fenster">Im Fenster spielen</button></div>
+  <div id="regeln">
+    <p>Du spielst mit Tastatur und Maus, am besten mit Ton.</p>
+    <p><kbd>F</kbd>Vollbild an und aus<kbd>Esc</kbd>Pause</p>
+    <small>Dein Spielstand bleibt in diesem Browser.</small>
+  </div>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>

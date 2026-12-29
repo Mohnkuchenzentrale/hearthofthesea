@@ -1,0 +1,7 @@
+Heart of the Sea benutzt im Browser:
+
+.NET Runtime, Copyright (c) .NET Foundation and Contributors, MIT-Lizenz
+https://github.com/dotnet/runtime/blob/main/LICENSE.TXT
+
+Schrift Open Sans SemiBold, Copyright 2020 The Open Sans Project Authors, SIL Open Font License 1.1
+https://github.com/googlefonts/opensans  https://openfontlicense.org

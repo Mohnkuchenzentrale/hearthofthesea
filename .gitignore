@@ -1,0 +1,19 @@
+# Godot
+.godot/
+*.translation
+export_presets.cfg
+
+# .NET
+bin/
+obj/
+*.user
+.vs/
+
+# Laufzeit
+logs/
+
+# Gebaute Webseite
+web/dist/
+
+# Persönliche Notizen und alter Verlauf, nur auf diesem Rechner
+intern/
